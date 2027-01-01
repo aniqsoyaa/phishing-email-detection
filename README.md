@@ -69,7 +69,7 @@ All models were evaluated on the exact same stratified 80:20 hold-out split (**4
 The pre-trained Random Forest model (`model/random_forest_model.pkl`) and calibration artifacts are included, so you can launch the web app **immediately** without downloading the 93 MB dataset or installing Spark:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/phishing-email-detection.git
+git clone https://github.com/aniqsoyaa/phishing-email-detection.git
 cd phishing-email-detection
 pip install -r requirements.txt
 streamlit run app.py
