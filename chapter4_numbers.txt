@@ -1,0 +1,75 @@
+FIGURES
+  saved chapter4_figures\fig_4_1_class_distribution.png
+  saved chapter4_figures\fig_4_2_body_length_by_class.png
+  saved chapter4_figures\fig_4_4_model_comparison.png
+  saved chapter4_figures\fig_4_3_confusion_matrix.png
+  saved chapter4_figures\fig_4_5_feature_importance.png
+  saved chapter4_figures\fig_4_6_risk_levels.png
+
+CLASS DISTRIBUTION (cleaned data): legitimate 25922 | phishing 27538 | total 53460 | phishing share 51.5%
+
+TABLE 4.3 - PROFILE OF THE TWO CLASSES (median / mean)
+Feature                    Legitimate             Phishing              
+subject_length             38 / 39.6              27 / 30.5             
+body_length                950 / 2032.1           321 / 1163.3          
+word_count                 141 / 281.9            55 / 144.2            
+url_count                  1 / 2.7                1 / 3.2               
+max_url_length             37 / 35.0              21 / 29.8             
+Emails with at least one U 59.0                   62.9                  
+Emails with an IP-address  0.1                    0.5                   
+Emails containing 'click h 2.7                    11.2                  
+Short emails <= 300 chars  22.3                   44.7                  
+Long emails >= 2000 chars  24.3                   22.0                  
+Emails without any URL: 39.0% of all cleaned emails
+
+TABLE 4.4 - HOW OFTEN EACH WARNING-SIGN FEATURE IS PRESENT, AND HOW MANY OF THOSE EMAILS ARE PHISHING
+(baseline phishing rate = 51.5%)
+  credential_request_count       present in   953 emails (1.8%) | phishing rate 9.9%
+  sensitive_info_request_count   present in  3132 emails (5.9%) | phishing rate 73.8%
+  has_password_request           present in   534 emails (1.0%) | phishing rate 8.4%
+  threat_keyword_count           present in  2400 emails (4.5%) | phishing rate 61.5%
+  time_pressure_keyword_count    present in  6586 emails (12.3%) | phishing rate 61.0%
+  reply_request_count            present in   579 emails (1.1%) | phishing rate 31.6%
+  no_url_but_suspicious          present in  3679 emails (6.9%) | phishing rate 67.8%
+  has_ip_url                     present in   171 emails (0.3%) | phishing rate 81.3%
+
+FEATURE IMPORTANCE BY GROUP: URL-based 33.5% | Email-based 62.6% | Additional indicators 3.9%
+TOP 10: body_length 15.40%, subject_length 12.81%, word_count 11.69%, slash_count 6.77%, uppercase_word_count 6.21%, financial_keyword_count 5.94%, max_url_length 5.38%, special_char_count 5.33%, avg_url_length 4.86%, dot_count 4.02%
+
+TABLE 4.9 - EFFECT OF THE 8 ADDITIONAL FEATURES (accuracy / recall / F1, %)
+  All test emails                n=10692 | 23 features: 95.86 / 94.34 / 95.91 | 31 features: 96.08 / 94.68 / 96.14
+  Test emails without any URL    n= 4171 | 23 features: 92.86 / 90.74 / 92.55 | 31 features: 93.38 / 91.52 / 93.12
+  Test emails with a URL         n= 6521 | 23 features: 97.78 / 96.45 / 97.88 | 31 features: 97.81 / 96.54 / 97.91
+
+ERROR ANALYSIS (Python feature extraction, same split and settings as train_model.py)
+TABLE 4.8 - CHARACTERISTICS OF CORRECT AND INCORRECT PREDICTIONS
+Group                       Emails   Median chars   Median words    Has URL (%)
+Correct phishing (TP)         5241            318             51           64.6
+Missed phishing (FN)           267            707            107           38.2
+Correct legitimate (TN)       5017            980            144           60.9
+False alarm (FP)               167            269             39           20.4
+
+EXAMPLES - Missed phishing (FN) (4 random cases)
+  P(phishing)=0.24 | 709 chars | URL: no | subject: Try VPXL to enlarge your penis size and see the di...
+     VYour m kc em pq ber will increase on 5-7 ce let ntime rph ters in le ppu ng jei th! Your me si m zr be hv r on some centimeters becomes thi...
+  P(phishing)=0.01 | 1190 chars | URL: yes | subject: [lwv-healthcare] information source
+     Though I have been state healthcare chair for a long time, I have just recently signed up for the listserve. Since I am new to this many of ...
+  P(phishing)=0.05 | 145 chars | URL: no | subject: No Subject
+     As a Registered Subscriber yr draw 4 a £100 gift voucher will b entered on receipt of a correct ans. When are the next olympics. Txt ans to ...
+  P(phishing)=0.36 | 2133 chars | URL: no | subject: Bonjour,
+     Bonjour, Je vous contacte en ce jour en esprant que cela conduira une occasion d'affaire base sur l'honntet et la transparence. Je suis john...
+
+EXAMPLES - False alarm (FP) (4 random cases)
+  P(phishing)=0.51 | 1890 chars | URL: no | subject: Re: False positive with scoring I don't understand
+     On Mon, 2008-02-18 at 13:12 -0800, Tim Alberts wrote: > Thank you again everyone for responding. > > I do have the per user settings and it ...
+  P(phishing)=0.89 | 44 chars | URL: no | subject: Exam Barnie
+     Please find the exam spreadsheet attached
+  P(phishing)=0.83 | 5 chars | URL: no | subject: RE: NaN
+     こんにちは
+  P(phishing)=0.80 | 73 chars | URL: no | subject: [UAI] ICML workshop on learning in web search
+     Many topics of interest to the UAi community! Wray Buntine ============
+
+HAND-SET RISK POINTS VS THE MODEL PROBABILITY (test set)
+  ROC-AUC, hand-set points: 0.526 | Random Forest probability: 0.991
+  Model says legitimate and points >= 4: 176 warnings, 10 real phishing, 166 false alarms
+  Model says legitimate and points >= 8: 3 warnings, 0 real phishing, 3 false alarms

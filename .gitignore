@@ -1,0 +1,17 @@
+# Python & virtual environments
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Large raw / intermediate data files (download AVN_Basic.csv from Kaggle)
+dataset/*.csv
+processed_features/
+reports/validation_feature_dataset.csv
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

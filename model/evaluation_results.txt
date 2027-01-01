@@ -1,0 +1,35 @@
+Phishing Email Detection Model Evaluation
+========================================
+
+Dataset mode: Full dataset
+Total records used: 53460
+Training records: 42768
+Testing records: 10692
+
+Evaluation Results
+------------------
+Accuracy : 0.9608
+Precision: 0.9764
+Recall   : 0.9468
+F1-score : 0.9614
+ROC-AUC  : 0.9908
+
+Confusion Matrix
+----------------
+TN: 5058
+FP: 126
+FN: 293
+TP: 5215
+
+Top 10 Important Features
+-------------------------
+body_length: 0.153998
+subject_length: 0.128105
+word_count: 0.116925
+slash_count: 0.067706
+uppercase_word_count: 0.062102
+financial_keyword_count: 0.059397
+max_url_length: 0.053848
+special_char_count: 0.053347
+avg_url_length: 0.048598
+dot_count: 0.040189

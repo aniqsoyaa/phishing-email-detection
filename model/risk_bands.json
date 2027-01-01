@@ -1,0 +1,26 @@
+{
+  "low": 0.2,
+  "high": 0.61,
+  "tolerance": 0.02,
+  "method": "Out-of-bag probabilities of the training emails; test set used only to check the bands",
+  "train_emails": 42768,
+  "test_emails": 10692,
+  "test_bands": {
+    "Low": {
+      "emails": 4755,
+      "share_pct": 44.5,
+      "phishing_pct": 2.3
+    },
+    "Medium": {
+      "emails": 729,
+      "share_pct": 6.8,
+      "phishing_pct": 36.4
+    },
+    "High": {
+      "emails": 5208,
+      "share_pct": 48.7,
+      "phishing_pct": 98.5
+    }
+  },
+  "created": "2026-11-23 13:05"
+}

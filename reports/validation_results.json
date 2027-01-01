@@ -1,0 +1,28 @@
+{
+  "accuracy": 0.9598,
+  "precision": 0.9702,
+  "recall": 0.9512,
+  "f1_score": 0.9606,
+  "roc_auc": 0.9912,
+  "confusion_matrix": {
+    "tn": 5023,
+    "fp": 161,
+    "fn": 269,
+    "tp": 5239
+  },
+  "total_records": 53460,
+  "train_records": 42768,
+  "test_records": 10692,
+  "top_features": {
+    "body_length": 0.1426,
+    "subject_length": 0.1313,
+    "word_count": 0.1251,
+    "slash_count": 0.0656,
+    "special_char_count": 0.0603,
+    "financial_keyword_count": 0.0599,
+    "max_url_length": 0.0545,
+    "uppercase_word_count": 0.0539,
+    "avg_url_length": 0.0471,
+    "dot_count": 0.0357
+  }
+}
